@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSWMS – Lagerverwaltung aus der Praxis | Scannen, Kommissionieren, Packen</title>
+<meta name="description" content="NSWMS ist die Lagerverwaltung für kleine und mittlere Lager: Wareneingang, Kommissionieren, Packen, Inventur und Versand per Barcode-Scan – auf Smartphone, Scanner, Tablet und PC. Kostenlos starten.">
+<meta name="theme-color" content="#b91c1c">
+<link rel="icon" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="canonical" href="https://nswms.de/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NSWMS – Lagerverwaltung aus der Praxis">
+<meta property="og:description" content="Scannen, kommissionieren, packen, inventieren – auf jedem Gerät. Kostenlos starten.">
+<meta property="og:image" content="https://nswms.de/img/tablet.jpg">
+<meta property="og:url" content="https://nswms.de/">
+<style>
+/* Keine externen Schriften (DSGVO): nur Systemschriften */
+:root{
+  --red:#b91c1c;--red2:#dc2626;--red3:#7f1d1d;--amber:#fbbf24;
+  --ink:#0f172a;--ink2:#334155;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;
+  --r:18px;--sh:0 1px 2px rgba(15,23,42,.06),0 8px 28px rgba(15,23,42,.08);
+  --sh2:0 24px 60px rgba(15,23,42,.22);
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:850}
+.eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--ink2)}
+.sec{padding:96px 0}
+.sec-h{max-width:720px;margin:0 auto 52px;text-align:center}
+.sec-h p{margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.btn-p{background:var(--red);color:#fff;box-shadow:0 8px 22px rgba(185,28,28,.35)}
+.btn-p:hover{background:var(--red2)}
+.btn-w{background:#fff;color:var(--red)}
+.btn-o{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-o:hover{background:rgba(255,255,255,.12)}
+.btn-g{border-color:var(--line);background:#fff;color:var(--ink)}
+.btn-g:hover{border-color:var(--red);color:var(--red)}
+.ic{width:22px;height:22px;flex:none}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:50;background:rgba(127,29,29,.92);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;height:68px;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.02em}
+.brand img{width:36px;height:36px;border-radius:9px}
+.nav-l{display:flex;gap:26px;margin-left:auto}
+.nav-l a{text-decoration:none;font-weight:650;font-size:15px;opacity:.88}
+.nav-l a:hover{opacity:1}
+.nav .btn{padding:10px 18px;font-size:15px}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;padding:8px;cursor:pointer}
+@media(max-width:900px){
+  .nav-l{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--red3);padding:8px 20px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .nav-l.open{display:flex}
+  .nav-l a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .burger{display:block}
+  .nav .cta-top{display:none}
+}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:
+  radial-gradient(1000px 500px at 85% -10%,rgba(251,191,36,.18),transparent 60%),
+  radial-gradient(800px 600px at 0% 100%,rgba(0,0,0,.35),transparent 60%),
+  linear-gradient(135deg,#dc2626 0%,#b91c1c 45%,#7f1d1d 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:96px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:700}
+.pill b{color:var(--amber)}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:900;margin:22px 0 18px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lead{color:rgba(255,255,255,.9);max-width:560px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 26px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;font-weight:650;color:rgba(255,255,255,.88);padding:0;margin:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:7px}
+.trust svg{color:var(--amber)}
+.devices{position:relative;min-height:440px}
+.tab{position:absolute;right:0;top:20px;width:94%;border-radius:22px;padding:12px;background:#0b0f19;box-shadow:var(--sh2),0 0 0 1px rgba(255,255,255,.08) inset}
+.tab img{border-radius:12px}
+.phone{position:absolute;left:0;bottom:-30px;width:38%;max-width:220px;border-radius:30px;padding:8px;background:#0b0f19;box-shadow:var(--sh2),0 0 0 1px rgba(255,255,255,.1) inset}
+.phone img{border-radius:23px}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:80px}
+  .devices{min-height:0;aspect-ratio:1.25;margin-top:10px}
+}
+
+/* Leiste unter dem Hero */
+.strip{background:#fff;border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.strip div{padding:26px 20px;text-align:center;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-size:22px;font-weight:900;color:var(--red)}
+.strip span{font-size:14px;color:var(--mut);font-weight:600}
+@media(max-width:760px){.strip b{font-size:17px}.strip span{font-size:13px}.strip div{padding:18px 10px}.pill{font-size:12.5px}.strip .wrap{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* Geschichte */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.story h2{margin:10px 0 18px}
+.story p{color:var(--ink2);margin:0 0 14px}
+.quote{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:34px;border-left:5px solid var(--red);position:relative}
+.quote p{font-size:20px;font-weight:700;color:var(--ink);margin:0 0 16px;line-height:1.45}
+.quote small{color:var(--mut);font-weight:650}
+.checks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.checks svg{color:#16a34a;margin-top:2px}
+@media(max-width:900px){.story{grid-template-columns:1fr;gap:32px}}
+
+/* Funktionen */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s,border-color .2s}
+.fc:hover{transform:translateY(-3px);border-color:rgba(185,28,28,.35);box-shadow:0 14px 36px rgba(15,23,42,.12)}
+.fi{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#fee2e2;color:var(--red);margin-bottom:16px}
+.fc h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.fc p{margin:0;color:var(--ink2);font-size:15.5px}
+.tag{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;vertical-align:middle;letter-spacing:.02em}
+@media(max-width:980px){.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.feat{grid-template-columns:1fr}}
+
+/* Screens */
+.screens-bg{background:linear-gradient(180deg,#0f172a,#111827);color:#fff}
+.screens-bg .lead{color:#cbd5e1}
+.screens-bg .eyebrow{color:var(--amber)}
+.rail{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 30px;margin:0 -20px;scrollbar-width:thin}
+.rail figure{flex:0 0 230px;margin:0;scroll-snap-align:center;text-align:center}
+.rail .phone2{border-radius:30px;padding:8px;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12) inset}
+.rail .phone2 img{border-radius:23px;aspect-ratio:1/2;object-fit:cover;width:100%}
+.rail figcaption{margin-top:16px;font-weight:800;font-size:16px}
+.rail figcaption span{display:block;font-weight:500;font-size:14px;color:#94a3b8}
+.rail-nav{display:flex;justify-content:center;gap:12px;margin-top:6px}
+.rail-nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center}
+.rail-nav button:hover{background:rgba(255,255,255,.14)}
+
+/* Ablauf */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r);padding:30px;box-shadow:var(--sh);border:1px solid var(--line);position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:26px;width:40px;height:40px;border-radius:12px;background:var(--red);color:#fff;font-weight:900;display:grid;place-items:center;box-shadow:0 6px 16px rgba(185,28,28,.35)}
+.step h3{font-size:19px;margin:12px 0 8px;font-weight:800}
+.step p{margin:0;color:var(--ink2);font-size:15.5px}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:34px}}
+
+/* Sicherheit */
+.secu{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.sc .fi{background:#dcfce7;color:#15803d}
+.sc h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.sc p{margin:0;font-size:15px;color:var(--ink2)}
+@media(max-width:980px){.secu{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.secu{grid-template-columns:1fr}}
+
+/* Preise */
+.pricing-bg{background:linear-gradient(180deg,#fff,#fef2f2)}
+.toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--sh);margin-top:22px}
+.toggle button{border:0;background:none;padding:10px 20px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;color:var(--ink2);font-family:inherit}
+.toggle button[aria-pressed="true"]{background:var(--red);color:#fff}
+.toggle small{font-weight:800;color:#15803d;margin-left:4px}
+.toggle button[aria-pressed="true"] small{color:var(--amber)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px 28px;box-shadow:var(--sh);display:flex;flex-direction:column;position:relative}
+.plan.hot{border:2px solid var(--red);box-shadow:0 22px 50px rgba(185,28,28,.18);transform:translateY(-8px)}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--amber);color:#78350f;font-weight:900;font-size:13px;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:22px;font-weight:900}
+.plan .for{color:var(--mut);font-size:14.5px;margin:4px 0 18px;min-height:44px}
+.price{display:flex;align-items:baseline;gap:6px}
+.price b{font-size:48px;font-weight:900;letter-spacing:-.03em}
+.price span{color:var(--mut);font-weight:650}
+.yr{font-size:14px;color:#15803d;font-weight:700;min-height:22px;margin:2px 0 20px}
+.plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:15.5px}
+.plan li svg{color:var(--red);flex:none;margin-top:3px;width:18px;height:18px}
+.plan li.hl{font-weight:800}
+.plan .btn{width:100%}
+.price-note{text-align:center;color:var(--mut);font-size:14px;margin-top:28px}
+@media(max-width:940px){.plans{grid-template-columns:1fr;max-width:460px;margin:0 auto}.plan.hot{transform:none}}
+
+/* FAQ */
+.faq{max-width:800px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+summary{cursor:pointer;list-style:none;padding:20px 56px 20px 22px;font-weight:800;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:500;color:var(--red);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{margin:0;padding:0 22px 22px;color:var(--ink2)}
+
+/* Download / Kontakt */
+.cta{background:linear-gradient(135deg,#b91c1c,#7f1d1d);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.25),transparent 70%)}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.88);margin:14px 0 0}
+.dl{display:grid;gap:12px;position:relative;z-index:1}
+.dl a,.dl span.soon{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);text-decoration:none;font-weight:800}
+.dl a:hover{background:rgba(255,255,255,.18)}
+.dl small{display:block;font-weight:600;font-size:13px;opacity:.8}
+.dl .soon{opacity:.65;cursor:default}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:36px 24px}}
+
+/* Footer */
+footer{background:#0b0f19;color:#94a3b8;padding:48px 0 32px;margin-top:0;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .brand{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:22px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+
+/* Einblenden beim Scrollen */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-pick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></symbol>
+  <symbol id="i-inv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5"/><path d="m9 11 3 3L22 4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3.5v17a1 1 0 0 0 1.5.86l14.7-8.5a1 1 0 0 0 0-1.72L5.5 2.64A1 1 0 0 0 4 3.5Z"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="NSWMS Startseite"><img src="img/logo.png" alt="" width="36" height="36">NSWMS</a>
+    <nav class="nav-l" id="menu" aria-label="Hauptmenü">
+      <a href="#funktionen">Funktionen</a>
+      <a href="#app">So sieht's aus</a>
+      <a href="#ablauf">Start in 3 Schritten</a>
+      <a href="#preise">Preise</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Download</a>
+    </nav>
+    <a class="btn btn-w cta-top" href="#download">Kostenlos starten</a>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill">Aus dem Lageralltag entwickelt · <b>Kostenlos starten</b></span>
+      <h1>Lagerverwaltung,<br>die <em>einfach funktioniert.</em></h1>
+      <p class="lead">Wareneingang, Einlagern, Kommissionieren, Packen und Inventur – alles per Barcode-Scan. Auf dem Smartphone, dem Handscanner, dem Tablet und am PC. Ohne Schulungsmarathon, ohne teure Hardware.</p>
+      <div class="hero-cta">
+        <a class="btn btn-w" href="#download">Jetzt kostenlos starten <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-o" href="#funktionen">Funktionen ansehen</a>
+      </div>
+      <ul class="trust">
+        <li><svg class="ic"><use href="#i-check"/></svg>Android · Windows · Web</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Kein Aufpreis pro Benutzer</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Funktioniert auch offline</li>
+      </ul>
+    </div>
+    <div class="devices rv" aria-hidden="true">
+      <div class="tab"><img src="img/tablet.jpg" alt="" width="1060" height="670"></div>
+      <div class="phone"><img src="img/screen-3.jpg" alt="" width="600" height="1200"></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>Scan statt Zettel</b><span>Kamera oder Handscanner</span></div>
+    <div><b>Echtzeit</b><span>Alle Geräte synchron</span></div>
+    <div><b>0 €</b><span>Plan Start – für immer</span></div>
+    <div><b>Alle Mitarbeiter</b><span>ohne Lizenz pro Kopf</span></div>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap story">
+    <div class="rv">
+      <span class="eyebrow">Warum NSWMS</span>
+      <h2>Gebaut von jemandem, der selbst im Lager steht.</h2>
+      <p>NSWMS ist nicht am Schreibtisch entstanden, sondern aus jahrelanger Praxis in der Lagerlogistik. Jeder Ablauf ist so gestaltet, wie er im Alltag wirklich passiert: mit Handschuhen, unter Zeitdruck und mit wechselnden Mitarbeitern.</p>
+      <p>Deshalb führt die App Schritt für Schritt: <b>Zum Lagerplatz – Artikel scannen – Menge bestätigen.</b> Falscher Artikel? Wird sofort erkannt.</p>
+      <ul class="checks">
+        <li><svg class="ic"><use href="#i-check"/></svg>Neue Mitarbeiter sind in Minuten startklar</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Weniger Fehlpicks durch Scan-Prüfung</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Bestand immer aktuell – auch im Büro</li>
+      </ul>
+    </div>
+    <div class="quote rv">
+      <p>„Ein gutes Lagersystem merkt man nicht. Es hilft einfach – bei jedem Scan.“</p>
+      <small>Die Idee hinter NSWMS</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="funktionen" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">Funktionen</span>
+      <h2>Alles, was ein Lager täglich braucht.</h2>
+      <p class="lead">Vom Wareneingang bis zum versandfertigen Paket – in einer App.</p>
+    </div>
+    <div class="feat">
+      <article class="fc rv"><div class="fi"><svg class="ic"><use href="#i-in"/></svg></div><h3>Wareneingang & Einlagern</h3><p>Ware scannen, Lagerplatz scannen, fertig eingelagert. Ware im Wareneingang bleibt sichtbar, bis sie ihren Platz hat.</p></article>
+      <article class="fc rv"><div class="fi"><svg class="ic"><use href="#i-pick"/></svg></div><h3>Kommissionieren</h3><p>Geführte Pickliste Schritt für Schritt. Lagerplatz und Artikel werden per Scan bestätigt.</p></article>
+      <article class="fc rv"><div class="fi"><svg class="ic"><use href="#i-box"/></svg></div><h3>Packen mit Gewichtskontrolle</h3><p>Karton für Karton packen, Gewicht prüfen, Packliste und Etiketten direkt drucken.</p></article>
+      <article class="fc rv"><div class="fi"><svg class="ic"><use href="#i-truck"/></svg></div><h3>Versandlabel <span class="tag">BUSINESS</span></h3><p>Labels für DHL, DPD, GLS und UPS per shipcloud – direkt aus dem Auftrag, mit Sendungsnummer.</p></article>
+      <article class="fc rv"><div class="fi"><svg class="ic"><use href="#i-swap"/></svg></div><h3>Nachschub & Umlagern</h3><p>Die App meldet, wann ein Pickplatz aus der Reserve aufgefüllt werden muss – bevor etwas fehlt.</p></article>
+      <article class="fc rv"><div class="fi"><svg class="ic"><use href="#i-inv"/></svg></div><h3>Inventur</h3><p>Blindzählung per Scan, mehrere Zähler gleichzeitig, Differenzen auf einen Blick.</p></article>
+      <article class="fc rv"><div class="fi"><svg class="ic"><use href="#i-tag"/></svg></div><h3>Charge & MHD</h3><p>Chargen und Haltbarkeit erfassen – ausgelagert wird automatisch nach FEFO.</p></article>
+      <article class="fc rv"><div class="fi"><svg class="ic"><use href="#i-clock"/></svg></div><h3>Zeiterfassung</h3><p>Beginnen, Pause, Feierabend – per Mitarbeiter-Code oder Ausweis-Scan.</p></article>
+      <article class="fc rv"><div class="fi"><svg class="ic"><use href="#i-chart"/></svg></div><h3>Berichte & Fristen</h3><p>Offene Aufträge, Fristen, Bestandswert und Leistung – übersichtlich für das Büro.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec screens-bg" id="app">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">So sieht's aus</span>
+      <h2>Klare Farben. Große Tasten. Kein Verwechseln.</h2>
+      <p class="lead">Entwickelt für Handscanner und Smartphones – gut lesbar auch im Lager.</p>
+    </div>
+    <div class="rail" id="rail">
+      <figure><div class="phone2"><img loading="lazy" src="img/screen-1.jpg" alt="Übersicht mit Kennzahlen und Aufgaben" width="600" height="1200"></div><figcaption>Übersicht<span>Alles Wichtige auf einen Blick</span></figcaption></figure>
+      <figure><div class="phone2"><img loading="lazy" src="img/screen-2.jpg" alt="Kommissionieren Schritt 1: Lagerplatz" width="600" height="1200"></div><figcaption>Zum Lagerplatz<span>Schritt 1 beim Picken</span></figcaption></figure>
+      <figure><div class="phone2"><img loading="lazy" src="img/screen-3.jpg" alt="Kommissionieren Schritt 2: Artikel scannen" width="600" height="1200"></div><figcaption>Artikel scannen<span>Falscher Artikel? Sofort erkannt</span></figcaption></figure>
+      <figure><div class="phone2"><img loading="lazy" src="img/screen-4.jpg" alt="Packen mit Gewichtskontrolle" width="600" height="1200"></div><figcaption>Packen<span>Mit Gewichtskontrolle</span></figcaption></figure>
+      <figure><div class="phone2"><img loading="lazy" src="img/screen-5.jpg" alt="Nachschub-Liste" width="600" height="1200"></div><figcaption>Nachschub<span>Von der Reserve zum Pickplatz</span></figcaption></figure>
+      <figure><div class="phone2"><img loading="lazy" src="img/screen-6.jpg" alt="Inventur mit Fortschritt" width="600" height="1200"></div><figcaption>Inventur<span>Blind und sicher zählen</span></figcaption></figure>
+      <figure><div class="phone2"><img loading="lazy" src="img/screen-7.jpg" alt="Zeiterfassung" width="600" height="1200"></div><figcaption>Zeiterfassung<span>Per Mitarbeiter-Code</span></figcaption></figure>
+      <figure><div class="phone2"><img loading="lazy" src="img/screen-8.jpg" alt="Auftragsliste mit Fristen" width="600" height="1200"></div><figcaption>Aufträge<span>Mit Fristen und Status</span></figcaption></figure>
+    </div>
+    <div class="rail-nav">
+      <button type="button" id="prev" aria-label="Zurück"><svg class="ic"><use href="#i-left"/></svg></button>
+      <button type="button" id="next" aria-label="Weiter"><svg class="ic"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ablauf">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">Start in 3 Schritten</span>
+      <h2>In 10 Minuten einsatzbereit.</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>App installieren</h3><p>Auf Android aus dem Play Store, unter Windows als Programm – oder direkt im Browser. Kein Server nötig.</p></div>
+      <div class="step rv"><h3>Lager anlegen</h3><p>Artikel per CSV aus Excel importieren oder einfach scannen. Benutzer mit PIN und Rolle anlegen.</p></div>
+      <div class="step rv"><h3>Loslegen</h3><p>Ware einlagern, Aufträge kommissionieren und packen. Weitere Geräte bei Bedarf per Cloud-Sync verbinden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">Sicherheit & Datenschutz</span>
+      <h2>Ihre Daten gehören Ihnen.</h2>
+      <p class="lead">NSWMS speichert Ihre Lagerdaten auf Ihrem Gerät – und für mehrere Geräte in <b>Ihrem eigenen</b> Cloud-Projekt.</p>
+    </div>
+    <div class="secu">
+      <div class="sc rv"><div class="fi"><svg class="ic"><use href="#i-server"/></svg></div><h3>Eigene Cloud</h3><p>Cloud-Sync läuft über Ihr eigenes Firebase-Projekt (Google Cloud) – Region frei wählbar, z. B. Frankfurt.</p></div>
+      <div class="sc rv"><div class="fi"><svg class="ic"><use href="#i-wifi"/></svg></div><h3>Offline-fähig</h3><p>Kein Netz im Lager? Gearbeitet wird trotzdem. Daten werden abgeglichen, sobald die Verbindung zurück ist.</p></div>
+      <div class="sc rv"><div class="fi"><svg class="ic"><use href="#i-users"/></svg></div><h3>Rollen & Rechte</h3><p>Admin, Lagerleitung und Lager – jeder sieht und darf nur, was er braucht. Geräte werden einzeln freigegeben.</p></div>
+      <div class="sc rv"><div class="fi"><svg class="ic"><use href="#i-lock"/></svg></div><h3>Geschützte PINs</h3><p>Mitarbeiter-PINs werden nur verschlüsselt (gehasht) gespeichert. Backup und Export jederzeit möglich.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pricing-bg" id="preise">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">Preise</span>
+      <h2>Fair. Transparent. Ohne Preis pro Benutzer.</h2>
+      <p class="lead">Starten Sie kostenlos – und wechseln Sie, wenn Ihr Lager wächst.</p>
+      <div class="toggle" role="group" aria-label="Abrechnung">
+        <button type="button" id="bm" aria-pressed="true">Monatlich</button>
+        <button type="button" id="by" aria-pressed="false">Jährlich <small>2 Monate gratis</small></button>
+      </div>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>Start</h3>
+        <div class="for">Für kleine Lager und zum Ausprobieren</div>
+        <div class="price"><b>0 €</b><span>für immer</span></div>
+        <div class="yr">&nbsp;</div>
+        <ul>
+          <li class="hl"><svg><use href="#i-check"/></svg>Bis 50 Aufträge / Monat</li>
+          <li><svg><use href="#i-check"/></svg>Unbegrenzte Artikel & Lagerplätze</li>
+          <li><svg><use href="#i-check"/></svg>3 Benutzer · 1 Gerät</li>
+          <li><svg><use href="#i-check"/></svg>Wareneingang, Einlagern, Kommissionieren, Packen</li>
+          <li><svg><use href="#i-check"/></svg>Inventur, Etiketten, Lieferschein, Export</li>
+        </ul>
+        <a class="btn btn-g" href="#download">Kostenlos starten</a>
+      </div>
+      <div class="plan hot rv">
+        <span class="badge">Am beliebtesten</span>
+        <h3>Pro</h3>
+        <div class="for">Für Teams mit mehreren Geräten</div>
+        <div class="price"><b data-m="29 €" data-y="24 €">29 €</b><span>/ Monat</span></div>
+        <div class="yr" data-m="oder 290 € jährlich" data-y="290 € jährlich abgerechnet">oder 290 € jährlich</div>
+        <ul>
+          <li class="hl"><svg><use href="#i-check"/></svg>Bis 1.000 Aufträge / Monat</li>
+          <li class="hl"><svg><use href="#i-check"/></svg>Alle Mitarbeiter – ohne Aufpreis</li>
+          <li><svg><use href="#i-check"/></svg>Bis 5 Geräte mit Cloud-Sync in Echtzeit</li>
+          <li><svg><use href="#i-check"/></svg>Bestellungen & Lieferanten</li>
+          <li><svg><use href="#i-check"/></svg>Charge & MHD (FEFO)</li>
+          <li><svg><use href="#i-check"/></svg>Berichte & Zeiterfassung</li>
+          <li><svg><use href="#i-check"/></svg>Alles aus Start</li>
+        </ul>
+        <a class="btn btn-p" href="#download">Pro wählen</a>
+      </div>
+      <div class="plan rv">
+        <h3>Business</h3>
+        <div class="for">Für größere Lager mit Versand</div>
+        <div class="price"><b data-m="79 €" data-y="66 €">79 €</b><span>/ Monat</span></div>
+        <div class="yr" data-m="oder 790 € jährlich" data-y="790 € jährlich abgerechnet">oder 790 € jährlich</div>
+        <ul>
+          <li class="hl"><svg><use href="#i-check"/></svg>Unbegrenzte Aufträge</li>
+          <li class="hl"><svg><use href="#i-check"/></svg>Unbegrenzte Geräte & Mitarbeiter</li>
+          <li><svg><use href="#i-check"/></svg>Versandlabel DHL, DPD, GLS, UPS (shipcloud)</li>
+          <li><svg><use href="#i-check"/></svg>Geräte-Profile (Packtisch, Lager, Büro)</li>
+          <li><svg><use href="#i-check"/></svg>Cloud-Nutzung live im Blick</li>
+          <li><svg><use href="#i-check"/></svg>Alles aus Pro</li>
+        </ul>
+        <a class="btn btn-g" href="#download">Business wählen</a>
+      </div>
+    </div>
+    <p class="price-note">Preise pro Firma. Monatlich kündbar. Ihre Daten bleiben bei jedem Planwechsel erhalten.<br>Für Versandlabel ist ein eigenes shipcloud-Konto nötig (dort fallen die Labelkosten an).</p>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <span class="eyebrow">FAQ</span>
+      <h2>Häufige Fragen</h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>Brauche ich spezielle Hardware?</summary><p>Nein. NSWMS läuft auf jedem Android-Smartphone mit Kamera. Handscanner (z. B. Zebra) mit eingebautem Scanner werden direkt unterstützt – genauso wie Tablets, Windows-PCs und Drucker für Etiketten und Lieferscheine.</p></details>
+      <details class="rv"><summary>Funktioniert NSWMS ohne Internet?</summary><p>Ja. Alle Daten liegen zuerst auf dem Gerät. Mit Cloud-Sync werden Änderungen automatisch abgeglichen, sobald wieder eine Verbindung besteht.</p></details>
+      <details class="rv"><summary>Wo werden meine Daten gespeichert?</summary><p>Auf Ihrem Gerät – und beim Cloud-Sync in Ihrem eigenen Firebase-Projekt bei Google Cloud. Die Region (z. B. Frankfurt) wählen Sie selbst. Wir haben keinen Zugriff auf Ihre Lagerdaten.</p></details>
+      <details class="rv"><summary>Kann ich meine Artikel aus Excel übernehmen?</summary><p>Ja. Artikel lassen sich per CSV aus Excel importieren. Ein Export und ein vollständiges Backup sind jederzeit möglich.</p></details>
+      <details class="rv"><summary>Was passiert, wenn ich das Limit von Start erreiche?</summary><p>Ihre Daten bleiben vollständig erhalten. Neue Aufträge sind dann ab dem nächsten Monat wieder möglich – oder sofort mit einem Upgrade auf Pro.</p></details>
+      <details class="rv"><summary>Muss ich pro Mitarbeiter bezahlen?</summary><p>Nein. In Pro und Business sind alle Mitarbeiter ohne Aufpreis enthalten. Bezahlt wird pro Firma.</p></details>
+      <details class="rv"><summary>Kann ich jederzeit kündigen?</summary><p>Ja, monatlich. Danach gilt wieder der kostenlose Plan Start – Ihre Daten bleiben erhalten.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="download" style="padding-top:0;padding-bottom:80px">
+  <div class="wrap">
+    <div class="cta rv">
+      <div>
+        <h2>Bereit für ein Lager ohne Zettelchaos?</h2>
+        <p>Starten Sie heute kostenlos. Fragen, Demo oder Angebot für Ihr Lager? Schreiben Sie uns – wir melden uns schnell.</p>
+        <div style="margin-top:26px;position:relative;z-index:1"><a class="btn btn-w" id="mailBtn" href="#download"><svg class="ic"><use href="#i-mail"/></svg> Kontakt aufnehmen</a></div>
+      </div>
+      <div class="dl" id="dl">
+        <a data-k="play" href="#download"><svg class="ic"><use href="#i-play"/></svg><span>Google Play<small>Für Android-Smartphones & Scanner</small></span></a>
+        <a data-k="windows" href="#download"><svg class="ic"><use href="#i-win"/></svg><span>Windows<small>Programm für PC & Büro</small></span></a>
+        <a data-k="web" href="#download"><svg class="ic"><use href="#i-web"/></svg><span>Web-App<small>Direkt im Browser öffnen</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="" width="32" height="32">NSWMS</a>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="#preise">Preise</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div>© <span id="yr">2026</span> NSWMS · Lagerverwaltung aus der Praxis</div>
+  </div>
+</footer>
+
+<script>
+/* ================= EINSTELLUNGEN – nur hier anpassen ================= */
+const SITE = {
+  email:   '',   // z. B. 'kontakt@nswms.de'
+  play:    '',   // Link zum Play Store, sobald veröffentlicht
+  windows: '',   // Download-Link für die Windows-Version
+  web:     ''    // Link zur Web-App, z. B. 'https://app.nswms.de'
+};
+/* ==================================================================== */
+
+// Download-Knöpfe: ohne Link → „Bald verfügbar“
+document.querySelectorAll('#dl a').forEach(a => {
+  const u = SITE[a.dataset.k];
+  if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; }
+  else {
+    const s = document.createElement('span'); s.className = 'soon'; s.innerHTML = a.innerHTML;
+    s.querySelector('small').textContent = 'Bald verfügbar'; a.replaceWith(s);
+  }
+});
+const mb = document.getElementById('mailBtn');
+if (SITE.email) mb.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Anfrage NSWMS');
+else mb.style.display = 'none';
+
+// Menü (Handy)
+const bg = document.getElementById('burger'), menu = document.getElementById('menu');
+bg.onclick = () => { const o = menu.classList.toggle('open'); bg.setAttribute('aria-expanded', o); };
+menu.querySelectorAll('a').forEach(a => a.onclick = () => { menu.classList.remove('open'); bg.setAttribute('aria-expanded', false); });
+
+// Monatlich / Jährlich
+const bm = document.getElementById('bm'), by = document.getElementById('by');
+function bill(y) {
+  bm.setAttribute('aria-pressed', !y); by.setAttribute('aria-pressed', y);
+  document.querySelectorAll('[data-m]').forEach(e => e.textContent = y ? e.dataset.y : e.dataset.m);
+}
+bm.onclick = () => bill(false); by.onclick = () => bill(true);
+
+// Screens blättern
+const rail = document.getElementById('rail');
+document.getElementById('prev').onclick = () => rail.scrollBy({ left: -256, behavior: 'smooth' });
+document.getElementById('next').onclick = () => rail.scrollBy({ left: 256, behavior: 'smooth' });
+
+// Einblenden
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(e => io.observe(e));
+} else document.querySelectorAll('.rv').forEach(e => e.classList.add('in'));
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
