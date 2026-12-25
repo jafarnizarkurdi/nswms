@@ -1,0 +1,6 @@
+NSWMS Website – nswms.de
+
+1) In index.html ganz unten den Block "EINSTELLUNGEN" ausfüllen:
+   email, play, windows, web  (leer = "Bald verfügbar")
+2) impressum.html und datenschutz.html: alle gelben [Platzhalter] ausfüllen.
+3) Den ganzen Ordner (index.html, impressum.html, datenschutz.html, img/) auf den Webspace hochladen.
